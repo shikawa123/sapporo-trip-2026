@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>北海道冬日散步手賬 2026｜札幌・小樽・美瑛</title>
+  <style>
+    :root {
+      --bg: #faf6ee;
+      --surface: #ffffff;
+      --surface-alt: #f5efe2;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --border: #e5dccb;
+      --teal: #0f766e;
+      --teal-soft: #ecfdf5;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --plum: #9333ea;
+      --link: #0369a1;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", "Hiragino Sans", sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#d6cbb5 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 12px 76px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 3px 10px rgba(80, 60, 30, 0.05);
+    }
+    .washi {
+      position: relative;
+      margin-top: 8px;
+    }
+    .washi::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 100px;
+      height: 20px;
+      background: rgba(15, 118, 110, 0.22);
+      border-left: 2px dashed rgba(15, 118, 110, 0.45);
+      border-right: 2px dashed rgba(15, 118, 110, 0.45);
+      pointer-events: none;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .chip {
+      display: inline-block;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .chip.teal { background: var(--teal-soft); color: var(--teal); border-color: #99f6e4; }
+    .chip.rose { background: var(--rose-soft); color: var(--rose); border-color: #fecdd3; }
+    .chip.amber { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+    h1 { margin: 4px 0; font-size: 22px; line-height: 1.25; }
+    h2 { margin: 0 0 8px; font-size: 17px; }
+    h3 { margin: 0 0 6px; font-size: 15px; }
+    .sub { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .stamp {
+      border: 2px solid var(--rose);
+      color: var(--rose);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      transform: rotate(-5deg);
+      text-align: center;
+      user-select: none;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--teal); }
+    .btn.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn.soft { background: var(--surface-alt); color: var(--ink); }
+    .btn.link-btn { color: var(--link); background: #f0f9ff; border-color: #bae6fd; text-decoration: none; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+    .panel { display: none; margin-top: 16px; }
+    .panel.active { display: block; }
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      h1 { font-size: 19px; }
+    }
+    .box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .callout-sasaki {
+      background: linear-gradient(135deg, #fdf2f8 0%, #fffbeb 100%);
+      border: 2px solid #f472b6;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .flight-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .flight-time { font-size: 20px; font-weight: 800; font-family: ui-monospace, monospace; }
+    .flight-line {
+      flex: 1;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      border-bottom: 1.5px dashed #cbd5e1;
+      padding-bottom: 4px;
+      margin: 0 6px;
+    }
+    .warn-box {
+      background: var(--amber-soft);
+      border: 1px solid #f59e0b;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+    .mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .mini-link {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .mini-link:hover { border-color: var(--teal); text-decoration: none; }
+    .mini-link strong { display: block; font-size: 12.5px; }
+    .mini-link span { color: var(--muted); font-size: 11.5px; }
+
+    /* Map Card */
+    .map-card-wrap {
+      background: #fffdf8;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .map-card-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    /* Timeline */
+    .timeline {
+      border-left: 2.5px dashed #cbd5e1;
+      padding-left: 16px;
+      margin-left: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .stop-card {
+      position: relative;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stop-card.done { border-color: var(--ok); background: #f0fdf4; }
+    .stop-dot {
+      position: absolute;
+      left: -24px;
+      top: 16px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--teal);
+    }
+    .stop-card.done .stop-dot { background: var(--ok); box-shadow: 0 0 0 1px var(--ok); }
+    .stop-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .pill-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .filter-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    /* Food Cards */
+    .food-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .food-card.star { border: 2px solid #ec4899; background: #fff9fc; }
+    .food-card.eaten { border-color: var(--ok); }
+
+    /* Checklist & Tracker */
+    .chk-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+    .chk-row:hover { background: var(--surface-alt); }
+    .chk-row input { margin-top: 3px; accent-color: var(--teal); }
+    .chk-row.checked span { text-decoration: line-through; color: var(--muted); }
+    .wish-btn {
+      padding: 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 12px;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .wish-btn.stamped { border-color: var(--rose); background: var(--rose-soft); font-weight: 700; }
+    input[type="text"], input[type="number"], select, textarea {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      width: 100%;
+    }
+    .exp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    /* Mobile Bottom Quick Bar */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px env(safe-area-inset-bottom);
+      z-index: 40;
+      justify-content: space-around;
+    }
+    .bottom-nav button {
+      border: none;
+      background: none;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .bottom-nav button.active { color: var(--teal); }
+    .bottom-nav button span.ico { font-size: 16px; }
+    @media (max-width: 768px) {
+      .bottom-nav { display: flex; }
+    }
+
+    /* Fullscreen Image Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 16px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 84vh;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    @media print {
+      .no-print, .bottom-nav, .lightbox { display: none !important; }
+      body { background: #fff; }
+      .panel { display: block !important; margin-bottom: 24px; }
+      .day-block { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="card washi">
+      <div class="header-top">
+        <div>
+          <div class="chips">
+            <span class="chip teal">❄️ 2026 北海道冬季手賬</span>
+            <span class="chip">12/3 (四) – 12/7 (一)</span>
+            <span class="chip">5天4夜 · 2人同行</span>
+          </div>
+          <h1>札幌・小樽・旭川美瑛 冬日散步手賬</h1>
+          <p class="sub">下榻：Hotel WBF 札幌中央（南2條西1丁目2-2 · 與「佐々木芭菲」同條街步行 30 秒）</p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;" class="no-print">
+          <div class="stamp">SAPPORO<br/>DEC 03–07</div>
+          <button class="btn primary" onclick="window.print()">🖨️ 列印／存 PDF</button>
+        </div>
+      </div>
+
+      <nav class="tabs no-print">
+        <button class="tab-btn active" data-tab="overview">🎫 機酒＆生活圈</button>
+        <button class="tab-btn" data-tab="maps">🗺️ 手賬路線圖卡</button>
+        <button class="tab-btn" data-tab="itinerary">📅 每日手賬 (D1–D5)</button>
+        <button class="tab-btn" data-tab="food">🍽️ 隨選美食庫</button>
+        <button class="tab-btn" data-tab="tools">✅ 清單＆記帳</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="panel-overview" class="panel active">
+      <div class="stack">
+        <div class="callout-sasaki">
+          <div style="flex:1; min-width:240px;">
+            <div class="chips">
+              <span class="chip rose">★ 許願必吃超近發現</span>
+              <span class="chip">步行僅 30 秒</span>
+            </div>
+            <h2>パフェ、珈琲、酒、佐々木（Sasaki 芭菲）</h2>
+            <p class="sub" style="color:var(--ink);">
+              位置在 <strong>南2條西1丁目8-2 B1F</strong>，與您的飯店（南2條西1丁目2-2）在<strong>同一條街</strong>！週二公休，所以 <strong>12/3(四)–12/6(日) 天天都開</strong>（日–四 18:00–24:00；五六 18:00–25:00+）。推薦點「芭菲＋酒精/咖啡套餐」，常需排隊，回飯店順路隨時下樓查看人潮！
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
+            <a class="btn link-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%91%E3%83%95%E3%82%A7%E3%80%81%E7%8F%88%E7%90%B2%E3%80%81%E9%85%92%E3%80%81%E4%BD%90%E3%80%85%E6%9C%A8+%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
+            <button class="btn primary" onclick="jumpToFood('hotel','parfait')">🍨 看這區美食 →</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Flight Card -->
+          <div class="card stack">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px dashed var(--border); padding-bottom:10px;">
+              <div>
+                <h2>✈️ 登機證票根 · 大灣區航空</h2>
+                <p class="sub">皆為當地時間（日本比香港快 1 小時）</p>
+              </div>
+              <span class="chip">2 位成人</span>
+            </div>
+
+            <div class="box">
+              <div style="display:flex; justify-content:space-between; font-size:12px;">
+                <strong style="color:var(--teal);">去程 · 12月3日（週四）</strong>
+                <span style="color:var(--muted);">HB880 · 波音 737MAX9</span>
+              </div>
+              <div class="flight-row">
+                <div><div class="flight-time">09:15</div><div class="sub">HKG 香港機場 T2</div></div>
+                <div class="flight-line">4小時45分 · 直飛</div>
+                <div style="text-align:right;"><div class="flight-time">15:00</div><div class="sub">CTS 新千歲機場</div></div>
+              </div>
+            </div>
+
+            <div class="box">
+              <div style="display:flex; justify-content:space-between; font-size:12px;">
+                <strong style="color:var(--rose);">回程 · 12月7日（週一）</strong>
+                <span style="color:var(--muted);">HB881 · 波音 737MAX9</span>
+              </div>
+              <div class="flight-row">
+                <div><div class="flight-time">16:00</div><div class="sub">CTS 新千歲機場</div></div>
+                <div class="flight-line">6小時25分 · 13:30 報到</div>
+                <div style="text-align:right;"><div class="flight-time">21:25</div><div class="sub">HKG 香港機場 T1</div></div>
+              </div>
+            </div>
+
+            <div class="warn-box">
+              <strong>⚠️ 大灣區航空＆日本行動電源規定</strong><br/>
+              • 手提限 <strong>1 件登機箱 ≤ 7kg</strong>（56×36×23cm）＋ <strong>1 件小型個人物品</strong>（免稅店戰利品也算在內）。<br/>
+              • 行動電源<strong>嚴禁託運</strong>、每人最多 2 顆（≤160Wh）、<strong>航程中全面禁用且不可放頭頂置物櫃</strong>。
+            </div>
+          </div>
+
+          <!-- Hotel Card -->
+          <div class="card stack">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px dashed var(--border); padding-bottom:10px; gap:8px;">
+              <div>
+                <h2>🏨 住宿門卡 · Hotel WBF 札幌中央</h2>
+                <p class="sub">2026/12/15 更名「the b 札幌大通」· 連住 4 晚</p>
+              </div>
+              <a class="btn link-btn no-print" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9B%E3%83%86%E3%83%ABWBF%E6%9C%AD%E5%B9%8C%E4%B8%AD%E5%A4%AE+%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%972%E6%9D%A1%E8%A5%BF1%E4%B8%81%E7%9B%AE2-2" target="_blank" rel="noopener noreferrer">📍 定位</a>
+            </div>
+
+            <div class="box" style="font-size:12.5px;">
+              <div><strong>地址：</strong>〒060-0062 札幌市中央區南2條西1丁目2-2</div>
+              <div><strong>最近出口：</strong>大通站 <strong>35 號出口</strong>（步 2 分，僅樓梯）</div>
+              <div><strong>拉行李電梯：</strong><a href="https://www.google.com/maps/search/?api=1&query=%E6%9C%AD%E5%B9%8C%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%86+%E5%A4%A7%E9%80%9A%E9%A7%85" target="_blank" rel="noopener noreferrer">大通站 37 號出口（札幌シャンテ電梯）</a> 或 JR 札幌站搭計程車 5–7 分直達門口</div>
+              <div style="margin-top:6px;">
+                <a href="https://www.google.com/maps/dir/?api=1&origin=New+Chitose+Airport+Hokkaido&destination=%E3%83%9B%E3%83%86%E3%83%ABWBF%E6%9C%AD%E5%B9%8C%E4%B8%AD%E5%A4%AE+%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%972%E6%9D%A1%E8%A5%BF1%E4%B8%81%E7%9B%AE2-2&travelmode=transit" target="_blank" rel="noopener noreferrer"><strong>🚆 查看「新千歲機場 → 飯店」Google Maps 交通路線 →</strong></a>
+              </div>
+            </div>
+
+            <div>
+              <strong style="font-size:12.5px; display:block; margin-bottom:8px;">🧭 飯店下樓「步 3 分鐘」美食逛街圈</strong>
+              <div class="mini-grid">
+                <a class="mini-link" href="https://www.google.com/maps/search/?api=1&query=%E3%83%91%E3%83%95%E3%82%A7%E3%80%81%E7%8F%88%E7%90%B2%E3%80%81%E9%85%92%E3%80%81%E4%BD%90%E3%80%85%E6%9C%A8+%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener noreferrer">
+                  <strong>🍨 芭菲 佐々木 (Sasaki)</strong><span>同條街步 30 秒！(18:00–)</span>
+                </a>
+                <a class="mini-link" href="https://www.google.com/maps/search/?api=1&query=%E7%89%9B%E3%81%97%E3%82%83%E3%81%B6%E3%81%97%E3%82%83%E3%81%B6+%E3%81%99%E3%81%8D%E7%84%BC%E5%B0%82%E9%96%80%E5%BA%97+%E7%A6%85+%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener noreferrer">
+                  <strong>🍲 壽喜燒 禅 (ZEN)</strong><span>就在飯店隔壁 B1F！</span>
+                </a>
+                <a class="mini-link" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%B2%E9%B3%A5+%E4%B8%AD%E5%A4%AE%E6%9C%AC%E5%BA%97+%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener noreferrer">
+                  <strong>🍢 燒鳥 串鳥中央本店</strong><span>往南步 3 分（免費雞湯）</span>
+                </a>
+                <a class="mini-link" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%8C%E6%9D%A1%E5%B8%82%E5%A0%B4+%E5%A4%A7%E7%A3%AF+%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener noreferrer">
+                  <strong>🦀 二條市場・大磯</strong><span>往東步 2 分（海鮮丼）</span>
+                </a>
+                <a class="mini-link" href="https://www.google.com/maps/search/?api=1&query=%E7%8B%B8%E5%B0%8F%E8%B7%AF1%E4%B8%81%E7%9B%AE+%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener noreferrer">
+                  <strong>🛍️ 狸小路 1 丁目</strong><span>過馬路 1 分（有頂棚）</span>
+                </a>
+                <a class="mini-link" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92+%E8%A5%BF2%E4%B8%81%E7%9B%AE+%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener noreferrer">
+                  <strong>🎄 大通公園＆電視塔</strong><span>往北步 3–4 分（聖誕市集）</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weather -->
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <h2>🌨️ 12/3–12/7 天氣趨勢（日落約 16:00）</h2>
+            <span class="sub">路面易有融雪濕滑或黑冰，防滑雪靴最重要</span>
+          </div>
+          <div class="grid-5">
+            <div class="box"><strong>12/3 (四) 札幌</strong><div style="font-size:17px; margin:4px 0;">🌨️ 2°~5°C</div><span class="sub">午後濕雪轉風強，備折疊傘</span></div>
+            <div class="box" style="border-color:#f59e0b; background:var(--amber-soft);"><strong style="color:var(--amber);">12/4 (五) 旭川美瑛</strong><div style="font-size:17px; margin:4px 0;">❄️ -9°~0°C</div><span class="sub">極凍！毛帽手套暖暖包全上</span></div>
+            <div class="box"><strong>12/5 (六) 小樽</strong><div style="font-size:17px; margin:4px 0;">🌨️ -5°~2°C</div><span class="sub">海港陣雪，16:00天狗山保暖</span></div>
+            <div class="box"><strong>12/6 (日) 札幌</strong><div style="font-size:17px; margin:4px 0;">❄️ -4°~2°C</div><span class="sub">結冰防滑，白天羊之丘玩雪</span></div>
+            <div class="box"><strong>12/7 (一) 返程</strong><div style="font-size:17px; margin:4px 0;">⛅ -4°~3°C</div><span class="sub">提早赴機場防雪延誤</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HAND-DRAWN ROUTE MAP CARDS -->
+    <section id="panel-maps" class="panel">
+      <div class="stack">
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <h2>🗺️ 五日手賬風街道實景路線圖（點圖片可放大／長按存進手機相簿）</h2>
+              <p class="sub">以日本國土地理院真實街道圖為底圖，標出「起／終點」、順路箭頭、步行／搭車時間與周邊美食標記。</p>
+            </div>
+            <a class="btn link-btn no-print" href="sapporo_2026_map.kml" download>📥 下載 51 點 KML 匯入 Google My Maps</a>
+          </div>
+        </div>
+        <div id="maps-gallery" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ITINERARY -->
+    <section id="panel-itinerary" class="panel">
+      <div class="stack">
+        <div class="card no-print" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+          <div class="pill-bar" id="day-filter-bar">
+            <button class="filter-pill active" data-day="all">全部 5 天</button>
+            <button class="filter-pill" data-day="d1">Day 1 · 12/3(四)</button>
+            <button class="filter-pill" data-day="d2">Day 2 · 12/4(五)</button>
+            <button class="filter-pill" data-day="d3">Day 3 · 12/5(六)</button>
+            <button class="filter-pill" data-day="d4">Day 4 · 12/6(日)</button>
+            <button class="filter-pill" data-day="d5">Day 5 · 12/7(一)</button>
+          </div>
+          <span id="stamp-progress" class="sub" style="font-family:ui-monospace, monospace;">已打卡 0 個行程點</span>
+        </div>
+        <div id="days-container" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: FOOD GUIDE -->
+    <section id="panel-food" class="panel">
+      <div class="stack">
+        <div class="card stack">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <h2>🍽️ 到了哪區吃什麼？隨選美食地圖庫</h2>
+              <p class="sub">不強制綁定用餐時間！選好所在區域或想吃的種類，立刻看營業時間、公休避雷與 Google Maps 導航。</p>
+            </div>
+            <span id="food-count" class="sub" style="font-family:ui-monospace, monospace;">顯示 0 間餐廳</span>
+          </div>
+          <div class="pill-bar no-print" id="zone-filter-bar">
+            <span class="sub">所在區域：</span>
+            <button class="filter-pill active" data-zone="all">全部區域</button>
+            <button class="filter-pill" data-zone="hotel">📍 飯店・大通圈</button>
+            <button class="filter-pill" data-zone="susukino">📍 薄野夜生活圈</button>
+            <button class="filter-pill" data-zone="sapporo_stn">📍 札幌車站圈</button>
+            <button class="filter-pill" data-zone="otaru">📍 小樽一日遊圈</button>
+            <button class="filter-pill" data-zone="airport">📍 新千歲機場圈</button>
+          </div>
+          <div class="pill-bar no-print" id="cat-filter-bar">
+            <span class="sub">想吃類型：</span>
+            <button class="filter-pill active" data-cat="all">全部類型</button>
+            <button class="filter-pill" data-cat="parfait">🍨 芭菲</button>
+            <button class="filter-pill" data-cat="sukiyaki">🍲 壽喜燒</button>
+            <button class="filter-pill" data-cat="yakitori">🍢 燒鳥</button>
+            <button class="filter-pill" data-cat="ramen">🍜 拉麵</button>
+            <button class="filter-pill" data-cat="yakiniku">🥩 烤肉</button>
+            <button class="filter-pill" data-cat="donburi">🥣 丼飯</button>
+            <button class="filter-pill" data-cat="specialty">🍛 湯咖哩／特色</button>
+          </div>
+        </div>
+        <div id="food-grid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CHECKLIST + TRACKER -->
+    <section id="panel-tools" class="panel">
+      <div class="stack">
+        <!-- Checklist Header -->
+        <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h2>✅ 明早 09:15 起飛 · 行前打包檢查表</h2>
+            <p class="sub">勾選與記帳會自動儲存在您各自手機中（可用下方按鈕一鍵複製分享給旅伴）。</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div>
+              <div id="checklist-stat" style="font-weight:800; font-family:ui-monospace, monospace; text-align:right;">0 / 0</div>
+              <div style="width:130px; height:8px; border-radius:99px; background:var(--surface-alt); border:1px solid var(--border); overflow:hidden; margin-top:4px;">
+                <div id="checklist-bar" style="height:100%; background:var(--ok); width:0%; transition:width 0.2s;"></div>
+              </div>
+            </div>
+            <button id="reset-checklist" class="btn soft no-print">重置</button>
+          </div>
+        </div>
+
+        <div id="checklist-groups" class="grid-2"></div>
+
+        <!-- Wishlist Stamp Card -->
+        <div class="card stack">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <h2>🍰 必吃美食＆伴手禮集章卡</h2>
+              <p class="sub">點擊項目蓋上「已攻略」紅印章！</p>
+            </div>
+            <span id="wish-count" class="sub" style="font-family:ui-monospace, monospace;">已蓋章 0 / 12</span>
+          </div>
+          <div id="wish-grid" class="mini-grid" style="grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));"></div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Expense Tracker -->
+          <div class="card stack">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+              <h2>💴 雙人旅費記帳本</h2>
+              <label class="sub" style="display:flex; align-items:center; gap:6px;">
+                1 HKD =
+                <input id="fx-rate" type="number" step="0.1" value="19.5" style="width:68px; padding:4px 6px;" />
+                JPY
+              </label>
+            </div>
+            <form id="expense-form" class="no-print" style="display:grid; grid-template-columns: 2fr 1.1fr 1.2fr auto; gap:6px;">
+              <input id="exp-name" type="text" placeholder="項目（如：佐々木芭菲）" required />
+              <select id="exp-cat">
+                <option value="美食">🍜 美食</option>
+                <option value="交通">🚆 交通</option>
+                <option value="購物">🛍️ 購物</option>
+                <option value="門票">🎫 門票</option>
+              </select>
+              <input id="exp-amt" type="number" min="1" placeholder="¥ 日圓" required />
+              <button type="submit" class="btn primary">新增</button>
+            </form>
+            <div class="box" style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+              <div><div class="sub">總花費 (JPY)</div><strong id="exp-total-jpy" style="font-size:15px;">¥ 0</strong></div>
+              <div><div class="sub">約合港幣 (2人)</div><strong id="exp-total-hkd" style="font-size:15px;">HK$ 0</strong></div>
+              <div><div class="sub">平均每人</div><strong id="exp-per-hkd" style="font-size:15px;">HK$ 0</strong></div>
+            </div>
+            <div id="expense-list" class="stack" style="max-height:220px; overflow-y:auto;"></div>
+            <button id="copy-exp" class="btn soft no-print">📤 一鍵複製帳目摘要傳給旅伴</button>
+          </div>
+
+          <!-- Notes -->
+          <div class="card stack">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h2>📝 旅途隨筆＆購物備忘</h2>
+              <span id="note-saved" style="font-size:12px; color:var(--ok);">已自動儲存</span>
+            </div>
+            <textarea id="journal-notes" rows="9" placeholder="寫下每天的心情、佐々木排隊時間、12/4 一日遊集合地點與車牌號碼、代購清單..."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav no-print">
+    <button class="active" data-btab="overview"><span class="ico">🎫</span>機酒</button>
+    <button data-btab="maps"><span class="ico">🗺️</span>路線圖</button>
+    <button data-btab="itinerary"><span class="ico">📅</span>每日</button>
+    <button data-btab="food"><span class="ico">🍽️</span>美食</button>
+    <button data-btab="tools"><span class="ico">✅</span>清單記帳</button>
+  </nav>
+
+  <!-- Fullscreen Lightbox for Map PNGs -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="放大檢視路線圖" onclick="event.stopPropagation()" />
+    <div style="display:flex; gap:10px;" onclick="event.stopPropagation()">
+      <a id="lightbox-dl" class="btn primary" href="" download>💾 下載此路線圖</a>
+      <button class="btn" onclick="closeLightbox()">✕ 關閉</button>
+    </div>
+  </div>
+
+  <script>
+    const MAP_CARDS = [
+      { id: "d1", title: "Day 1｜12/3(四) 札幌夜色・飯店美食生活圈", img: "maps/map_day1.png", routeUrl: "https://www.google.com/maps/dir/?api=1&origin=%E3%83%9B%E3%83%86%E3%83%ABWBF%E6%9C%AD%E5%B9%8C%E4%B8%AD%E5%A4%AE+%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%972%E6%9D%A1%E8%A5%BF1%E4%B8%81%E7%9B%AE2-2&destination=%E3%83%91%E3%83%95%E3%82%A7%E3%80%81%E7%8F%88%E7%90%B2%E3%80%81%E9%85%92%E3%80%81%E4%BD%90%E3%80%85%E6%9C%A8+%E6%9C%AD%E5%B9%8C&travelmode=walking&waypoints=%E3%81%95%E3%81%A3%E3%81%BD%E3%82%8D%E3%83%86%E3%83%AC%E3%83%93%E5%A1%94%7C%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92+%E8%A5%BF2%E4%B8%81%E7%9B%AE+%E6%9C%AD%E5%B9%8C" },
+      { id: "d2", title: "Day 2｜12/4(五) 旭川・美瑛冬季一日遊", img: "maps/map_day2.png", routeUrl: "https://www.google.com/maps/search/?api=1&query=%E6%97%AD%E5%B7%9D%E5%B8%82%E6%97%AD%E5%B1%B1%E5%8B%95%E7%89%A9%E5%9C%92" },
+      { id: "d3", title: "Day 3｜12/5(六) 小樽一日遊手賬路線圖", img: "maps/map_day3.png", routeUrl: "https://www.google.com/maps/dir/?api=1&origin=%E5%B0%8F%E6%A8%BD%E9%A7%85&destination=%E5%B0%8F%E6%A8%BD%E6%B4%8B%E8%8F%93%E5%AD%90%E8%88%97%E3%83%AB%E3%82%BF%E3%82%AA%E6%9C%AC%E5%BA%97&travelmode=walking&waypoints=%E5%8C%97%E3%81%AE%E3%81%A9%E3%82%93%E3%81%B6%E3%82%8A%E5%B1%8B+%E6%BB%9D%E6%B3%A2%E9%A3%9F%E5%A0%82+%E5%B0%8F%E6%A8%BD%7C%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3+%E6%B5%85%E8%8D%89%E6%A9%8B%7C%E5%8C%97%E4%B8%80%E7%A1%9D%E5%AD%90%E4%B8%89%E5%8F%B7%E9%A4%A8+%E5%B0%8F%E6%A8%BD" },
+      { id: "d4", title: "Day 4｜12/6(日) 札幌玩雪・50週年點燈・夜景", img: "maps/map_day4.png", routeUrl: "https://www.google.com/maps/dir/?api=1&origin=%E5%8C%97%E6%B5%B7%E9%81%93%E5%BA%81%E6%97%A7%E6%9C%AC%E5%BA%81%E8%88%8E&destination=%E3%83%9B%E3%83%86%E3%83%ABWBF%E6%9C%AD%E5%B9%8C%E4%B8%AD%E5%A4%AE+%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%972%E6%9D%A1%E8%A5%BF1%E4%B8%81%E7%9B%AE2-2&travelmode=walking&waypoints=%E6%9C%AD%E5%B9%8C%E5%B8%82%E6%99%82%E8%A8%88%E5%8F%B0%7C%E3%82%B9%E3%83%BC%E3%83%97%E3%82%AB%E3%83%AC%E3%83%BCGARAKU+%E6%9C%AD%E5%B9%8C%E6%9C%AC%E5%BA%97+%E5%8D%973%E6%9D%A1%E6%9D%B12%E4%B8%81%E7%9B%AE" },
+      { id: "d5", title: "Day 5｜12/7(一) 返程採買＆機場路線圖", img: "maps/map_day5.png", routeUrl: "https://www.google.com/maps/dir/?api=1&origin=%E3%83%9B%E3%83%86%E3%83%ABWBF%E6%9C%AD%E5%B9%8C%E4%B8%AD%E5%A4%AE+%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%972%E6%9D%A1%E8%A5%BF1%E4%B8%81%E7%9B%AE2-2&destination=New+Chitose+Airport+Hokkaido&travelmode=transit" }
+    ];
+
+    const DAYS_DATA = [
+      {
+        id: "d1",
+        badge: "DAY 01 · 12/3 (四)",
+        title: "抵達札幌 → 聖誕市集＆白色燈樹節 → 飯店／薄野圈自由覓食＋衝佐々木芭菲",
+        weather: "🌨️ 午後濕雪轉風強 · 2°C~5°C",
+        mapImg: "maps/map_day1.png",
+        foodZone: "hotel",
+        foodHint: "今晚在大通＆飯店旁活動，可自選：隔壁「禅」壽喜燒、步行3分「串鳥」燒鳥、或薄野「達摩」成吉思汗／拉麵；飯後走30秒去吃「佐々木」芭菲！",
+        routeLabel: "Google Maps 步行路線",
+        routeUrl: MAP_CARDS[0].routeUrl,
+        stops: [
+          { id: "d1-1", time: "15:00 – 17:15", name: "新千歲機場 (CTS) → Hotel WBF 札幌中央", tag: "交通 Check-in", desc: "搭 JR 快速 Airport（37 分／¥1,230 自由席或 ¥2,230 U-seat）至札幌站，轉地鐵到大通站走 37 號電梯出口（或札幌站直接搭計程車 5–7 分直達門口）。或於國際線 84 號乘車處搭直達空港巴士。", mapUrl: "https://www.google.com/maps/dir/?api=1&origin=New+Chitose+Airport+Hokkaido&destination=%E3%83%9B%E3%83%86%E3%83%ABWBF%E6%9C%AD%E5%B9%8C%E4%B8%AD%E5%A4%AE+%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%972%E6%9D%A1%E8%A5%BF1%E4%B8%81%E7%9B%AE2-2&travelmode=transit" },
+          { id: "d1-2", time: "17:45 – 19:30", name: "札幌電視塔 ＆ 大通公園（慕尼黑聖誕市集・白色燈樹節）", tag: "冬季限定", desc: "飯店往北步 3 分即達！逛大通公園 2 丁目聖誕市集（11:00–21:00，L.O. 20:45，喝熱紅酒＋小點）＋拍白色燈樹節（16:30–22:00）。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92+%E8%A5%BF2%E4%B8%81%E7%9B%AE+%E6%9C%AD%E5%B9%8C" },
+          { id: "d1-3", time: "晚餐＆宵夜隨選", name: "大通／薄野自由覓食 ＋ パフェ、珈琲、酒、佐々木", tag: "★ 推薦排入佐々木", desc: "※ 留意：『焼肉グルマンズいとう』每月第 1・3 週四公休（12/3 休息），和牛燒肉請改約 12/4–12/6！今晚很適合吃飯店隔壁『禅』壽喜燒、步 3 分『串鳥』燒鳥，或逛完回飯店樓下『佐々木』(18:00–24:00) 排芭菲。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%83%91%E3%83%95%E3%82%A7%E3%80%81%E7%8F%88%E7%90%B2%E3%80%81%E9%85%92%E3%80%81%E4%BD%90%E3%80%85%E6%9C%A8+%E6%9C%AD%E5%B9%8C" }
+        ]
+      },
+      {
+        id: "d2",
+        badge: "DAY 02 · 12/4 (五)",
+        title: "已訂一日遊（07:50–18:00）→ 傍晚回札幌自由覓食（烤肉／壽喜燒／拉麵／芭菲）",
+        weather: "❄️ 旭川美瑛極冷 -9°C~0°C · 務必戴毛帽手套",
+        mapImg: "maps/map_day2.png",
+        foodZone: "susukino",
+        foodHint: "18:00 下車剛好是週五黃金晚餐時間！今天薄野＆飯店周邊全部店家都有開（含グルマンズいとう燒肉、三光舎壽喜燒、すみれ/信玄/けやき拉麵、佐々木/PaL芭菲營業至凌晨）。",
+        routeLabel: "查看旭山動物園地標",
+        routeUrl: MAP_CARDS[1].routeUrl,
+        stops: [
+          { id: "d2-1", time: "07:50 – 18:00", name: "【已預訂】旭山動物園＋美瑛青池・白鬚瀑布點燈一日遊", tag: "已預訂行程", desc: "請務必核對憑證集合點！若在電視塔／大通集合，飯店走過去僅 3–4 分；若在札幌站北口集合，建議 07:15 搭地鐵出發。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E6%97%AD%E5%B7%9D%E5%B8%82%E6%97%AD%E5%B1%B1%E5%8B%95%E7%89%A9%E5%9C%92" },
+          { id: "d2-2", time: "18:15 以後", name: "回市區隨選晚餐：薄野燒肉・壽喜燒・拉麵・燒鳥 ＆ 週五深夜芭菲", tag: "彈性自由選", desc: "吹了一天雪推薦『すみれ／信玄／けやき』拉麵、或預約『グルマンズいとう』和牛燒肉／『三光舎』味噌壽喜燒；週五晚上『佐々木』與『PaL』都開到凌晨 1–2 點！", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E7%8B%B8%E5%B0%8F%E8%B7%AF1%E4%B8%81%E7%9B%AE+%E6%9C%AD%E5%B9%8C" }
+        ]
+      },
+      {
+        id: "d3",
+        badge: "DAY 03 · 12/5 (六)",
+        title: "小樽浪漫雪景一日遊（海鮮丼＋運河＋堺町通＋天狗山夜景）",
+        weather: "🌨️ 海港易陣雪 · -5°C~2°C",
+        mapImg: "maps/map_day3.png",
+        foodZone: "otaru",
+        foodHint: "白天在小樽隨選：三角市場「滝波食堂」海鮮丼、運河出抜小路「澤崎水産」(週六有開！)、或「若雞時代鳴門」炸半雞＋LeTAO 起司蛋糕；晚上回札幌吃湯咖哩／燒鳥／烤肉。",
+        routeLabel: "小樽步行 Google Maps",
+        routeUrl: MAP_CARDS[2].routeUrl,
+        stops: [
+          { id: "d3-1", time: "08:15 – 09:10", name: "飯店 → JR 小樽站（JR 快速 Airport 約 35 分）", tag: "看海電車", desc: "去程請坐行進方向「右側座位」，過錢函站後能一路貼著石狩灣看雪海！", mapUrl: "https://www.google.com/maps/dir/?api=1&origin=%E3%83%9B%E3%83%86%E3%83%ABWBF%E6%9C%AD%E5%B9%8C%E4%B8%AD%E5%A4%AE+%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%972%E6%9D%A1%E8%A5%BF1%E4%B8%81%E7%9B%AE2-2&destination=%E5%B0%8F%E6%A8%BD%E9%A7%85&travelmode=transit" },
+          { id: "d3-2", time: "09:15 – 15:30", name: "三角市場（滝波食堂）→ 小樽運河 → 北一硝子 → 六花亭／北菓樓 → LeTAO → 音樂盒堂", tag: "邊走邊吃", desc: "小樽站旁三角市場『滝波食堂』08:00 開門可早吃海鮮丼，或中午改吃運河旁『澤崎水産』／『鳴門炸半雞』；下午在堺町通吃泡芙與 LeTAO 現切雙層起司蛋糕（2F Cafe L.O. 17:30）。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E3%81%AE%E3%81%A9%E3%82%93%E3%81%B6%E3%82%8A%E5%B1%8B+%E6%BB%9D%E6%B3%A2%E9%A3%9F%E5%A0%82+%E5%B0%8F%E6%A8%BD" },
+          { id: "d3-3", time: "15:35 – 17:45", name: "小樽天狗山纜車（北海道三大夜景）", tag: "黃昏藍調", desc: "12 月正常營運！從 JR 小樽站前搭中央巴士約 20 分。卡 16:00 日落藍調一次收進雪港夜景；如遇強風停駛改拍夜間藍色運河。", mapUrl: "https://www.google.com/maps/dir/?api=1&origin=%E5%B0%8F%E6%A8%BD%E9%A7%85&destination=%E5%B0%8F%E6%A8%BD%E5%A4%A9%E7%8B%97%E5%B1%B1%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4&travelmode=transit" },
+          { id: "d3-4", time: "19:00 以後", name: "搭 JR 回札幌：狸小路購物 ＋ 飯店／薄野圈隨選晚餐", tag: "彈性自由選", desc: "週六餐廳開較晚！可逛完狸小路藥妝後，選步 5 分『Suage+ 湯咖哩』（L.O. 20:30）、『鳥あたま／串鳥』燒鳥、或去『達摩／北海しゃぶしゃぶ』吃肉。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E7%8B%B8%E5%B0%8F%E8%B7%AF1%E4%B8%81%E7%9B%AE+%E6%9C%AD%E5%B9%8C" }
+        ]
+      },
+      {
+        id: "d4",
+        badge: "DAY 04 · 12/6 (日)",
+        title: "羊之丘玩雪 → 啤酒博物館 → 北海道神宮 → 白色戀人50週年點燈 → 夜景",
+        weather: "❄️ 札幌雪地結冰 · -4°C~2°C",
+        mapImg: "maps/map_day4.png",
+        foodZone: "sapporo_stn",
+        foodHint: "※ 週日避雷提醒：『すき焼 三光舎』與『とりの介 時計台通り店』週日公休！今天午餐可去札幌站『十勝豚丼いっぴん』／『徳寿燒肉』，晚上回飯店吃隔壁『禅』壽喜燒、GARAKU 或『串鳥』！",
+        routeLabel: "傍晚步行 Google Maps",
+        routeUrl: MAP_CARDS[3].routeUrl,
+        stops: [
+          { id: "d4-1", time: "09:00 – 13:00", name: "札幌羊之丘展望台（玩雪樂園）→ 札幌啤酒博物館", tag: "玩雪＆生啤", desc: "羊之丘門票含免費雪胎滑道與雪橇（瀧野雪世界 12/23 才開）；接續去週一公休的『札幌啤酒博物館』試飲生啤（開至 18:00）。", mapUrl: "https://www.google.com/maps/dir/?api=1&origin=%E3%83%9B%E3%83%86%E3%83%ABWBF%E6%9C%AD%E5%B9%8C%E4%B8%AD%E5%A4%AE+%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%972%E6%9D%A1%E8%A5%BF1%E4%B8%81%E7%9B%AE2-2&destination=%E3%81%95%E3%81%A3%E3%81%BD%E3%82%8D%E7%BE%8A%E3%83%B6%E4%B8%98%E5%B1%95%E6%9C%9B%E5%8F%B0&travelmode=transit" },
+          { id: "d4-2", time: "13:30 – 16:45", name: "北海道神宮 → 白色戀人公園（50 週年冬季點燈）", tag: "50週年點燈", desc: "神宮參拜＋六花亭判官餅；轉東西線至宮之澤站看白色戀人公園 50 週年戶外免費燈光秀（16:00–19:00，每小時 15/45 分光影秀）。", mapUrl: "https://www.google.com/maps/dir/?api=1&origin=%E5%8C%97%E6%B5%B7%E9%81%93%E7%A5%9E%E5%AE%AE+%E6%9C%AD%E5%B9%8C&destination=%E7%99%BD%E3%81%84%E6%81%8B%E4%BA%BA%E3%83%91%E3%83%BC%E3%82%AF&travelmode=transit" },
+          { id: "d4-3", time: "17:15 – 20:15", name: "紅磚廳舍 → 時計台 → 藻岩山纜車 / JR塔 T38 夜景", tag: "雙夜景備案", desc: "紅磚廳舍（2025/7重新開館，開至 21:00）；天氣好搭市電＋免費接駁車上藻岩山看新三大夜景（上行末班 21:30），風雪大就改 JR 塔室內 T38（10:00–22:00）。", mapUrl: "https://www.google.com/maps/dir/?api=1&origin=%E3%83%9B%E3%83%86%E3%83%ABWBF%E6%9C%AD%E5%B9%8C%E4%B8%AD%E5%A4%AE+%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%972%E6%9D%A1%E8%A5%BF1%E4%B8%81%E7%9B%AE2-2&destination=%E3%82%82%E3%81%84%E3%82%8F%E5%B1%B1%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4+%E5%B1%B1%E9%BA%93%E9%A7%85&travelmode=transit" },
+          { id: "d4-4", time: "晚餐隨選", name: "最後一晚札幌晚餐：飯店／薄野／札幌站自由挑（避開三光舎、とりの介）", tag: "彈性自由選", desc: "補吃還沒吃到的清單！注意 GARAKU 晚餐 L.O. 20:30；佐々木芭菲週日開到 24:00。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E7%89%9B%E3%81%97%E3%82%83%E3%81%B6%E3%81%97%E3%82%83%E3%81%B6+%E3%81%99%E3%81%8D%E7%84%BC%E5%B0%82%E9%96%80%E5%BA%97+%E7%A6%85+%E6%9C%AD%E5%B9%8C" }
+        ]
+      },
+      {
+        id: "d5",
+        badge: "DAY 05 · 12/7 (一)",
+        title: "二條市場／札幌站早午餐 → 新千歲機場國內線美食掃貨 → 返港",
+        weather: "⛅ -4°C~3°C · 班機 16:00 起飛",
+        mapImg: "maps/map_day5.png",
+        foodZone: "airport",
+        foodHint: "早起過馬路吃二條市場『大磯／どんぶり茶屋』海鮮丼，或到札幌站吃『十勝豚丼いっぴん』；留 2 小時到新千歲機場國內線 3F 吃『拉麵道場（一幻）／豚丼名人／函太郎迴轉壽司』！",
+        routeLabel: "機場交通路線",
+        routeUrl: MAP_CARDS[4].routeUrl,
+        stops: [
+          { id: "d5-1", time: "08:00 – 11:00", name: "二條市場海鮮早午餐（或札幌站百貨最後補貨）→ 退房", tag: "飯店旁 2 分鐘", desc: "二條市場『大磯』(07:30開)／『どんぶり茶屋』(08:00開) 都在飯店步 2 分處；退房後亦可去札幌站買伴手禮兼吃十勝豚丼或奧芝商店湯咖哩。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E4%BA%8C%E6%9D%A1%E5%B8%82%E5%A0%B4+%E5%A4%A7%E7%A3%AF+%E6%9C%AD%E5%B9%8C" },
+          { id: "d5-2", time: "11:30 – 13:45", name: "【推薦】新千歲機場國內線 2–3F 美食街＆伴手禮掃貨（或改衝三井 Outlet）", tag: "13:45 報到", desc: "搭 JR 快速 Airport 約 12:10 抵機場，先吃 3F『北海道拉麵道場』、『ドライブインいとう豚丼名人』或『函太郎迴轉壽司』、買 Royce'/Kinotoya/LeTAO，13:45 往國際線報到！若改去三井 Outlet，記得 10:00 搭中央巴士 100 號，12:40 離開。", mapUrl: "https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport+Hokkaido" },
+          { id: "d5-3", time: "16:00 – 21:25", name: "搭乘大灣區航空 HB881 返回香港國際機場 T1", tag: "平安返港", desc: "注意免稅店手提行李勿超過大灣區 7kg 限額！", mapUrl: "https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport+Hokkaido" }
+        ]
+      }
+    ];
+
+    const FOOD_SPOTS = [
+      { id: "f-sasaki", name: "パフェ、珈琲、酒、佐々木 (Sasaki)", cat: "parfait", catLabel: "🍨 芭菲", zone: "hotel", zoneLabel: "飯店・大通圈", dist: "★ 同街步 30 秒（南2西1丁目8-2 B1F）", hours: "日–四 18:00–24:00｜五–六 18:00–25:00+", closed: "週二公休（12/3–12/7 全期營業！）", tip: "兩位特別想吃的店！推薦點「芭菲＋酒飲/咖啡套餐」（約 ¥2,000–3,000），常需排隊，因就在飯店樓下隨時可下來看人潮。", highlight: true, mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%83%91%E3%83%95%E3%82%A7%E3%80%81%E7%8F%88%E7%90%B2%E3%80%81%E9%85%92%E3%80%81%E4%BD%90%E3%80%85%E6%9C%A8+%E6%9C%AD%E5%B9%8C" },
+      { id: "f-sato", name: "パフェ、珈琲、酒、佐藤 (Sato 本店)", cat: "parfait", catLabel: "🍨 芭菲", zone: "hotel", zoneLabel: "飯店・大通圈", dist: "步 2 分（南1條西2丁目）", hours: "日–四 13:00–24:00｜五–六 13:00–01:00", closed: "不定休", tip: "佐々木的姊妹本店，下午 13:00 就開門，想白天吃聖代可選這間。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%83%91%E3%83%95%E3%82%A7%E3%80%81%E7%8F%88%E7%90%B2%E3%80%81%E9%85%92%E3%80%81%E4%BD%90%E8%97%A4+%E6%9C%AC%E5%BA%97+%E6%9C%AD%E5%B9%8C" },
+      { id: "f-zen", name: "牛しゃぶしゃぶ・すき焼専門店 禅 (ZEN)", cat: "sukiyaki", catLabel: "🍲 壽喜燒", zone: "hotel", zoneLabel: "飯店・大通圈", dist: "★ 飯店隔壁步 30 秒（南2西1 山口中央ビル B1F）", hours: "17:00–23:00 (L.O. 22:30)", closed: "不定休（12/3–12/7 原則營業）", tip: "和風沉穩空間，主打 A4/A5 道產牛與神戶牛壽喜燒・涮涮鍋（有單點與吃到飽），下樓就能吃！", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E7%89%9B%E3%81%97%E3%82%83%E3%81%B6%E3%81%97%E3%82%83%E3%81%B6+%E3%81%99%E3%81%8D%E7%84%BC%E5%B0%82%E9%96%80%E5%BA%97+%E7%A6%85+%E6%9C%AD%E5%B9%8C" },
+      { id: "f-sankousha", name: "すき焼 三光舎 (Sankousha)", cat: "sukiyaki", catLabel: "🍲 壽喜燒", zone: "hotel", zoneLabel: "飯店・大通圈", dist: "步 4 分（南4條西2丁目 2F）", hours: "11:30–14:30 / 17:00–22:30", closed: "⚠️ 週日・國定假日休（12/6 週日公休！）", tip: "大正 6 年創業百年老店！招牌是以秘傳味噌為基底的黑毛和牛壽喜燒，午間套餐 CP 值更高。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%8D%E7%84%BC+%E4%B8%89%E5%85%89%E8%88%8E+%E6%9C%AD%E5%B9%8C" },
+      { id: "f-kushidori", name: "串鳥 中央本店", cat: "yakitori", catLabel: "🍢 燒鳥", zone: "hotel", zoneLabel: "飯店・大通圈", dist: "步 3 分（南4條西2丁目 1F）", hours: "一–五 16:30–23:30｜六日 15:30–23:30", closed: "無休（僅年末年始休）", tip: "北海道國民炭火燒鳥名店！價格親民、免費附贈超暖胃熱雞湯＋蘿蔔泥。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E4%B8%B2%E9%B3%A5+%E4%B8%AD%E5%A4%AE%E6%9C%AC%E5%BA%97+%E6%9C%AD%E5%B9%8C" },
+      { id: "f-torinosuke", name: "とりの介 時計台通り店", cat: "yakitori", catLabel: "🍢 燒鳥", zone: "hotel", zoneLabel: "飯店・大通圈", dist: "步 7 分（北2條西2丁目 B1F）", hours: "一–五 11:00–01:00｜六 16:00–01:00", closed: "⚠️ 週日公休（12/6 週日公休！）", tip: "大通往札幌站方向，平日中午就有營業，晚上提供炭火燒鳥與居酒屋熱菜。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%8A%E3%81%AE%E4%BB%8B+%E6%99%82%E8%A8%88%E5%8F%B0%E9%80%9A%E3%82%8A%E5%BA%97" },
+      { id: "f-ohiso", name: "二條市場 大磯 本店", cat: "donburi", catLabel: "🥣 丼飯", zone: "hotel", zoneLabel: "飯店・大通圈", dist: "步 2 分（南3條東2丁目 二條市場）", hours: "07:30–15:30｜一二四五六 17:00–21:00", closed: "週三（12 月可能無休；12/3–7 皆開）", tip: "就在飯店東側過橋處，主打無添加海膽、鮭魚卵與道產米海鮮丼。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E4%BA%8C%E6%9D%A1%E5%B8%82%E5%A0%B4+%E5%A4%A7%E7%A3%AF+%E6%9C%AD%E5%B9%8C" },
+      { id: "f-donburichaya", name: "どんぶり茶屋 さっぽろ二條市場店", cat: "donburi", catLabel: "🥣 丼飯", zone: "hotel", zoneLabel: "飯店・大通圈", dist: "步 2 分（南3條東1-7 新二條市場）", hours: "冬季 08:00–17:30 (L.O. 17:00)", closed: "全年無休", tip: "魚屋直營高人氣海鮮丼，下午時段也有開。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%81%A9%E3%82%93%E3%81%B6%E3%82%8A%E8%8C%B6%E5%B1%8B+%E3%81%95%E3%81%A3%E3%81%BD%E3%82%8D%E4%BA%8C%E6%9D%A1%E5%B8%82%E5%A0%B4%E5%BA%97" },
+      { id: "f-garaku", name: "湯咖哩 GARAKU 札幌本店", cat: "specialty", catLabel: "🍛 湯咖哩／特色", zone: "hotel", zoneLabel: "飯店・大通圈", dist: "步 3 分（南3條東2丁目6-1 B1F）", hours: "11:30–15:30 / 17:00–21:00 (L.O. 20:30)", closed: "不定休（售完提早打烊）", tip: "2025/10 新遷至飯店東邊！和風高湯香濃不膩，建議 20:00 前去抽號碼牌。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%83%BC%E3%83%97%E3%82%AB%E3%83%AC%E3%83%BCGARAKU+%E6%9C%AD%E5%B9%8C%E6%9C%AC%E5%BA%97+%E5%8D%973%E6%9D%A1%E6%9D%B12%E4%B8%81%E7%9B%AE" },
+      { id: "f-suage", name: "湯咖哩 Suage+ 本店", cat: "specialty", catLabel: "🍛 湯咖哩／特色", zone: "hotel", zoneLabel: "飯店・大通圈", dist: "步 5 分（南4條西5丁目 2F）", hours: "一四 11:30–20:30｜二三五 –21:00｜六日 11:00–21:00", closed: "基本無休", tip: "脆皮雞腿串與知床雞串超人氣，對怕辣的人很友善。", mapUrl: "https://www.google.com/maps/search/?api=1&query=Suage%2B+%E6%9C%AC%E5%BA%97+%E6%9C%AD%E5%B9%8C" },
+      { id: "f-pal", name: "Parfaiteria PaL", cat: "parfait", catLabel: "🍨 芭菲", zone: "susukino", zoneLabel: "薄野夜生活圈", dist: "步 5 分（南4條西2丁目 6F）", hours: "日–四 18:00–24:00｜五六 18:00–02:00", closed: "不定休", tip: "藝術感十足的季節造型聖代名店，週五六開到凌晨 2 點！", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%83%91%E3%83%95%E3%82%A7%E3%83%86%E3%83%AA%E3%82%A2+%E3%83%91%E3%83%AB+%E6%9C%AD%E5%B9%8C" },
+      { id: "f-toratama", name: "鳥あたま すすきの店", cat: "yakitori", catLabel: "🍢 燒鳥", zone: "susukino", zoneLabel: "薄野夜生活圈", dist: "步 7 分（南4條西5丁目 2F）", hours: "一–六 17:00–01:00｜日 16:00–23:00", closed: "不定休", tip: "大份量多汁炭火大串燒鳥，營業到凌晨 1 點適合當宵夜場。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E9%B3%A5%E3%81%82%E3%81%9F%E3%81%BE+%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE%E5%BA%97" },
+      { id: "f-gourmands", name: "焼肉 グルマンズいとう (Gourmand's Ito)", cat: "yakiniku", catLabel: "🥩 烤肉", zone: "susukino", zoneLabel: "薄野夜生活圈", dist: "步 4 分（南3條西3丁目 1F）", hours: "一二四五六 17:00–03:00｜日 17:00–24:00", closed: "⚠️ 週三＆第1・3週四休（12/3 週四公休！請排 12/4–6）", tip: "薄野頂級和牛＆內臟燒肉神店，強烈建議線上或請飯店代訂 12/4–12/6 晚間位子。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%82%89+%E3%82%B0%E3%83%AB%E3%83%9E%E3%83%B3%E3%82%BA%E3%81%84%E3%81%A8%E3%81%86+%E6%9C%AD%E5%B9%8C" },
+      { id: "f-daruma", name: "成吉思汗 達摩 本店（だるま）", cat: "yakiniku", catLabel: "🥩 烤肉", zone: "susukino", zoneLabel: "薄野夜生活圈", dist: "步 7 分（南5條西4丁目 1F）", hours: "17:00–03:00+（4.4店 16:30 開）", closed: "原則無休", tip: "炭火爐現烤成吉思汗羊肉，周邊 4.4／5.5／6.4 分店都能分流。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E6%88%90%E5%90%89%E6%80%9D%E6%B1%97+%E3%81%A0%E3%82%8B%E3%81%BE+%E6%9C%AC%E5%BA%97+%E6%9C%AD%E5%B9%8C" },
+      { id: "f-hokkaishabu", name: "北海しゃぶしゃぶ すすきの本店", cat: "sukiyaki", catLabel: "🍲 壽喜燒", zone: "susukino", zoneLabel: "薄野夜生活圈", dist: "步 6 分（南4條西4丁目 7F）", hours: "16:00–23:00 (L.O. 22:30)", closed: "無休", tip: "北海道特色元祖「涮羊肉（ラムしゃぶ）」，薄切羊肉涮清爽醬汁完全不油膩。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E3%81%97%E3%82%83%E3%81%B6%E3%81%97%E3%82%83%E3%81%B6+%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE%E6%9C%AC%E5%BA%97" },
+      { id: "f-sumire", name: "すみれ (Sumire) 札幌すすきの店", cat: "ramen", catLabel: "🍜 拉麵", zone: "susukino", zoneLabel: "薄野夜生活圈", dist: "步 4 分（南3條西3丁目 2F）", hours: "11:00–24:00", closed: "全年無休", tip: "札幌味噌拉麵界傳奇老店！表面一層滾燙豬油鎖住熱氣，冷天吃一口直接暖透全身。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%BF%E3%82%8C+%E6%9C%AD%E5%B9%8C%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE%E5%BA%97" },
+      { id: "f-keyaki", name: "札幌味噌ラーメン けやき すすきの本店", cat: "ramen", catLabel: "🍜 拉麵", zone: "susukino", zoneLabel: "薄野夜生活圈", dist: "步 8 分（南6條西3丁目 1F）", hours: "平日 10:30–03:00｜日祝 10:30–02:00", closed: "無休", tip: "蔬菜炒香的濃郁味噌湯頭，開到深夜 2–3 點。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%81%91%E3%82%84%E3%81%8D+%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE%E6%9C%AC%E5%BA%97" },
+      { id: "f-shingen", name: "らーめん信玄 南6條店", cat: "ramen", catLabel: "🍜 拉麵", zone: "susukino", zoneLabel: "薄野夜生活圈", dist: "步 12 分（南6條西8丁目）", hours: "11:30–01:00", closed: "全年無休", tip: "超人氣信州濃味噌＋必點炒飯！排隊人多但翻桌快。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%82%89%E3%83%BC%E3%82%81%E3%82%93%E4%BF%A1%E7%8E%84+%E5%8D%976%E6%9D%A1%E5%BA%97+%E6%9C%AD%E5%B9%8C" },
+      { id: "f-ichigen", name: "えびそば一幻 總本店", cat: "ramen", catLabel: "🍜 拉麵", zone: "susukino", zoneLabel: "薄野夜生活圈", dist: "南7條西9丁目（可搭市電/計程車）", hours: "11:00–03:00", closed: "不定休", tip: "濃郁鮮蝦湯頭拉麵代表，Day 5 新千歲機場 3F 亦有分店。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%81%88%E3%81%B3%E3%81%9D%E3%81%B0%E4%B8%80%E5%B9%BB+%E7%B7%8F%E6%9C%AC%E5%BA%97+%E6%9C%AD%E5%B9%8C" },
+      { id: "f-ippin", name: "十勝豚丼いっぴん 札幌ステラプレイス店", cat: "donburi", catLabel: "🥣 丼飯", zone: "sapporo_stn", zoneLabel: "札幌車站圈", dist: "JR 札幌站直結 Stellar Place 6F", hours: "11:00–22:00 (L.O. 21:30)", closed: "依商場公休", tip: "炭火現烤帶廣厚切豚肉片配特製醬汁，轉車逛街超方便！", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%8D%81%E5%8B%9D%E8%B1%9A%E4%B8%BC%E3%81%84%E3%81%A3%E3%81%B4%E3%82%93+%E6%9C%AD%E5%B9%8C%E3%82%B9%E3%83%86%E3%83%A9%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9%E5%BA%97" },
+      { id: "f-tokuju", name: "焼肉徳寿 K-place 店", cat: "yakiniku", catLabel: "🥩 烤肉", zone: "sapporo_stn", zoneLabel: "札幌車站圈", dist: "札幌站南口步 3 分（北4西2 10F）", hours: "11:30–15:00 / 17:00–23:00 (日–22:30)", closed: "基本無休", tip: "自家白老牧場直送白老徳寿和牛，10 樓景觀座位舒服、中午也有午間套餐。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%82%89%E5%BE%B3%E5%AF%BF+K-place+%E6%9C%AD%E5%B9%8C" },
+      { id: "f-sumiya", name: "炭や 札幌駅西口店", cat: "yakiniku", catLabel: "🥩 烤肉", zone: "sapporo_stn", zoneLabel: "札幌車站圈", dist: "JR 札幌站西口高架下", hours: "一–五 17:00–23:30｜六 16:00–23:30｜日 16:00–22:30", closed: "無休", tip: "旭川發祥鹽味炭烤豬內臟・烤肉專門店，價格實惠。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E7%82%AD%E3%82%84+%E6%9C%AD%E5%B9%8C%E9%A7%85%E8%A5%BF%E5%8F%A3%E5%BA%97" },
+      { id: "f-okushiba", name: "湯咖哩 奧芝商店 站前創成寺", cat: "specialty", catLabel: "🍛 湯咖哩／特色", zone: "sapporo_stn", zoneLabel: "札幌車站圈", dist: "札幌站南口旁 ホクレンビル B1F", hours: "午晚營業（依現場公告）", closed: "不定休", tip: "濃郁甜蝦湯頭湯咖哩名店，在札幌站搭車前後順路吃很方便。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%A5%A5%E8%8A%9D%E5%95%86%E5%BA%97+%E9%A7%85%E5%89%8D%E5%89%B5%E6%88%90%E5%AF%BA+%E6%9C%AD%E5%B9%8C" },
+      { id: "f-takinami", name: "三角市場・滝波食堂", cat: "donburi", catLabel: "🥣 丼飯", zone: "otaru", zoneLabel: "小樽一日遊圈", dist: "JR 小樽站出站左轉步 1 分", hours: "08:00–17:00", closed: "全年無休", tip: "現點現做元祖我流客製三色／四色海鮮丼！09:00 前後到較少排隊。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E3%81%AE%E3%81%A9%E3%82%93%E3%81%B6%E3%82%8A%E5%B1%8B+%E6%BB%9D%E6%B3%A2%E9%A3%9F%E5%A0%82+%E5%B0%8F%E6%A8%BD" },
+      { id: "f-sawasaki", name: "海鮮食堂 澤崎水産", cat: "donburi", catLabel: "🥣 丼飯", zone: "otaru", zoneLabel: "小樽一日遊圈", dist: "小樽運河旁・出抜小路內", hours: "11:00–20:00", closed: "冬季週四休（12/5 週六正常營業）", tip: "小樽運河對面迷你海鮮丼小店，不想排三角市場的好選擇。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E6%BE%A4%E5%B4%8E%E6%B0%B4%E7%94%A3+%E5%B0%8F%E6%A8%BD" },
+      { id: "f-naruto", name: "若雞時代 なると 本店（鳴門本店）", cat: "specialty", catLabel: "🍛 湯咖哩／特色", zone: "otaru", zoneLabel: "小樽一日遊圈", dist: "小樽站步約 8 分（稻穗3丁目）", hours: "11:00–21:00 (L.O. 20:30)", closed: "無休（僅 1/1 休）", tip: "小樽靈魂美食「炸半雞（若鶏半身揚げ）」，外皮酥脆爆汁。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E8%8B%A5%E9%B6%8F%E6%99%82%E4%BB%A3%E3%81%AA%E3%82%8B%E3%81%A8+%E6%9C%AC%E5%BA%97+%E5%B0%8F%E6%A8%BD" },
+      { id: "f-letao", name: "LeTAO 小樽洋菓子舖 本店", cat: "parfait", catLabel: "🍨 芭菲", zone: "otaru", zoneLabel: "小樽一日遊圈", dist: "童話十字路口（堺町通）", hours: "09:00–18:00 (2F Cafe L.O. 17:30)", closed: "全年無休", tip: "2F 咖啡廳必點「奇蹟雙層起司蛋糕＋紅茶套餐」，可順道去對面北菓樓買泡芙。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%A8%BD%E6%B4%8B%E8%8F%93%E5%AD%90%E8%88%97%E3%83%AB%E3%82%BF%E3%82%AA%E6%9C%AC%E5%BA%97" },
+      { id: "f-ramendojo", name: "北海道ラーメン道場（含一幻・白樺山莊・飛燕）", cat: "ramen", catLabel: "🍜 拉麵", zone: "airport", zoneLabel: "新千歲機場圈", dist: "新千歲機場 國內線 3F", hours: "多為 09:00–21:00（L.O. 20:00/20:30）", closed: "全年無休", tip: "集結 10 間北海道拉麵名店！登機前來一碗熱拉麵最收心。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E9%81%93%E5%A0%B4+%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF" },
+      { id: "f-butadonmeijin", name: "ドライブインいとう 豚丼名人", cat: "donburi", catLabel: "🥣 丼飯", zone: "airport", zoneLabel: "新千歲機場圈", dist: "新千歲機場 國內線 3F 美食世界", hours: "11:00–19:00 (L.O. 18:30)", closed: "全年無休", tip: "上機前吃得到的高水準十勝豚肉丼，醬香入味。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E3%82%A4%E3%83%B3%E3%81%84%E3%81%A8%E3%81%86+%E8%B1%9A%E4%B8%BC%E5%90%8D%E4%BA%BA+%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF" },
+      { id: "f-kantaro", name: "グルメ回転寿司 函太郎", cat: "specialty", catLabel: "🍛 湯咖哩／特色", zone: "airport", zoneLabel: "新千歲機場圈", dist: "新千歲機場 國內線 3F", hours: "11:00–20:00", closed: "全年無休", tip: "函館超人氣迴轉壽司（旁邊「小樽新三幸」還有鳴門炸半雞聯名款！）。", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%87%BD%E5%A4%AA%E9%83%8E+%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF" }
+    ];
+
+    const CHECKLIST_GROUPS = [
+      { title: "🛂 證件＆訂位（今晚先截圖）", items: [
+        { id: "c1", text: "護照正本（檢查效期足夠）" },
+        { id: "c2", text: "Visit Japan Web 填妥並截圖單一 QR Code" },
+        { id: "c3", text: "大灣區航空 HB880/HB881 電子機票＋託運額度確認" },
+        { id: "c4", text: "Hotel WBF 札幌中央 4 晚住宿確認單" },
+        { id: "c5", text: "12/4 一日遊憑證（確認早上 07:50 集合地與聯絡人）" },
+        { id: "c6", text: "旅遊醫療／不便險保單電子檔" }
+      ]},
+      { title: "🔋 3C 規範＆支付工具", items: [
+        { id: "c7", text: "行動電源（每人 ≤2 顆隨身禁託運、機上禁用、勿放頭頂櫃）" },
+        { id: "c8", text: "日本 eSIM / 漫遊預先安裝設定完成" },
+        { id: "c9", text: "手機錢包加入 Suica / ICOCA 並儲值 ¥5,000–8,000" },
+        { id: "c10", text: "日幣現金 ¥40,000–50,000（市場・投幣櫃 ¥100 硬幣）" },
+        { id: "c11", text: "免海外手續費信用卡 / Apple Pay" },
+        { id: "c12", text: "充電線＋多孔豆腐頭（日本兩孔平插免轉接頭）" }
+      ]},
+      { title: "🧥 雪地洋蔥式穿搭（防風＆防滑）", items: [
+        { id: "c13", text: "防水深刻紋防滑雪靴（或到大國藥妝買冰爪套）" },
+        { id: "c14", text: "防風防水羽絨／雪地外套（12/4 旭川零下必備）" },
+        { id: "c15", text: "吸濕排汗發熱衣（室內地鐵暖氣很強勿穿過悶）" },
+        { id: "c16", text: "中層刷毛／針織毛衣" },
+        { id: "c17", text: "遮耳毛帽、防風觸控手套、圍巾" },
+        { id: "c18", text: "厚羊毛襪（多帶備用襪防濕雪滲入）" }
+      ]},
+      { title: "🧴 雪季實用隨身小物", items: [
+        { id: "c19", text: "貼式＆手握式暖暖包（同時防手機低溫掉電）" },
+        { id: "c20", text: "高保濕護唇膏、護手霜（室內極乾燥）" },
+        { id: "c21", text: "摺疊傘（12/3 午後濕雪雨夾雪用）" },
+        { id: "c22", text: "太陽眼鏡（防雪地反光刺眼）" },
+        { id: "c23", text: "輕便行李秤（防大灣區 7kg 手提超重）" },
+        { id: "c24", text: "摺疊購物袋＋常備腸胃／感冒藥" }
+      ]}
+    ];
+
+    const WISHLIST_ITEMS = [
+      "🍨 パフェ、珈琲、酒、佐々木", "🍲 壽喜燒（禅／三光舎）", "🍢 炭火燒鳥（串鳥／鳥あたま）",
+      "🍜 札幌拉麵（すみれ／信玄／一幻）", "🥩 烤肉（グルマンズいとう／達摩）", "🥣 海鮮丼＆豚丼（滝波／大磯／いっぴん）",
+      "🍛 湯咖哩（GARAKU／Suage+）", "🧀 LeTAO 現切雙層起司蛋糕", "🥐 北菓樓 夢不思議泡芙",
+      "🍇 六花亭 蘭姆葡萄餅乾", "🍫 白色戀人 50 週年限定", "🥧 Kinotoya 現烤起司塔"
+    ];
+
+    const STORE_KEY = "sapporo_web_journal_2026_v1";
+    let state = { stamps: {}, foodStamps: {}, checks: {}, wishes: {}, expenses: [], fx: 19.5, notes: "" };
+    try {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (saved) state = { ...state, ...JSON.parse(saved) };
+    } catch (e) {}
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function switchTab(target) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === target));
+      document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.toggle("active", b.dataset.btab === target));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${target}`));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.querySelectorAll(".bottom-nav button").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.btab)));
+
+    // Lightbox
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox-dl").href = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+    window.openLightbox = openLightbox;
+    window.closeLightbox = closeLightbox;
+
+    // Render Maps Gallery
+    function renderMapsGallery() {
+      const g = document.getElementById("maps-gallery");
+      g.innerHTML = MAP_CARDS.map(m => `
+        <div class="map-card-wrap">
+          <img src="${m.img}" alt="${m.title}" loading="lazy" onclick="openLightbox('${m.img}')" />
+          <div class="map-toolbar">
+            <strong>${m.title}</strong>
+            <div style="display:flex; gap:6px;">
+              <button class="btn soft" style="padding:5px 9px; font-size:12px;" onclick="openLightbox('${m.img}')">🔍 放大看</button>
+              <a class="btn link-btn" style="padding:5px 9px; font-size:12px;" href="${m.routeUrl}" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Render Days
+    let currentDayFilter = "all";
+    function renderDays() {
+      const container = document.getElementById("days-container");
+      container.innerHTML = "";
+      let totalStamped = 0;
+      DAYS_DATA.forEach(d => d.stops.forEach(s => { if (state.stamps[s.id]) totalStamped++; }));
+      document.getElementById("stamp-progress").textContent = `已打卡 ${totalStamped} 個行程點`;
+
+      DAYS_DATA.filter(d => currentDayFilter === "all" || d.id === currentDayFilter).forEach(day => {
+        const card = document.createElement("article");
+        card.className = "card day-block stack";
+        card.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px dashed var(--border); padding-bottom:10px;">
+            <div>
+              <div class="chips"><span class="chip teal">${day.badge}</span><span class="chip">${day.weather}</span></div>
+              <h2>${day.title}</h2>
+            </div>
+            <a class="btn link-btn no-print" href="${day.routeUrl}" target="_blank" rel="noopener noreferrer">🗺️ ${day.routeLabel}</a>
+          </div>
+          <div class="grid-2" style="align-items:start;">
+            <div class="map-card-wrap">
+              <img src="${day.mapImg}" alt="${day.title}" loading="lazy" onclick="openLightbox('${day.mapImg}')" />
+              <div class="map-toolbar no-print">
+                <span class="sub">點擊路線圖可放大／下載保存</span>
+                <button class="btn soft" style="padding:4px 9px; font-size:12px;" onclick="openLightbox('${day.mapImg}')">🔍 放大路線圖</button>
+              </div>
+            </div>
+            <div class="stack">
+              <div class="timeline">
+                ${day.stops.map(stop => {
+                  const stamped = !!state.stamps[stop.id];
+                  return `
+                    <div class="stop-card ${stamped ? "done" : ""}">
+                      <span class="stop-dot"></span>
+                      <div class="stop-head">
+                        <div style="flex:1;">
+                          <div class="chips"><span class="chip teal">${stop.time}</span><span class="chip">${stop.tag}</span></div>
+                          <h3>${stop.name}</h3>
+                          <p class="sub" style="color:var(--ink);">${stop.desc}</p>
+                        </div>
+                      </div>
+                      <div style="display:flex; gap:8px; margin-top:8px;" class="no-print">
+                        <a class="btn link-btn" style="padding:5px 10px; font-size:12px;" href="${stop.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
+                        <button class="btn stamp-toggle" data-stamp="${stop.id}" style="padding:5px 10px; font-size:12px; ${stamped ? "border-color:var(--rose); color:var(--rose);" : ""}">${stamped ? "💮 已打卡！" : "○ 打卡"}</button>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+              <div class="box" style="display:flex; flex-direction:column; gap:8px;">
+                <div style="font-size:12.5px;"><strong>🍽️ 到了這區想吃啥自己選：</strong>${day.foodHint}</div>
+                <button class="btn primary no-print" style="align-self:flex-start;" onclick="jumpToFood('${day.foodZone}','all')">看這區全部美食 →</button>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      document.querySelectorAll(".stamp-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.stamp;
+          state.stamps[id] = !state.stamps[id];
+          saveState();
+          renderDays();
+        });
+      });
+    }
+
+    document.querySelectorAll("#day-filter-bar .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentDayFilter = btn.dataset.day;
+        document.querySelectorAll("#day-filter-bar .filter-pill").forEach(b => b.classList.toggle("active", b.dataset.day === currentDayFilter));
+        renderDays();
+      });
+    });
+
+    // Food Guide
+    let currentZone = "all", currentCat = "all";
+    function jumpToFood(zone, cat = "all") {
+      currentZone = zone || "all";
+      currentCat = cat || "all";
+      document.querySelectorAll("#zone-filter-bar .filter-pill").forEach(b => b.classList.toggle("active", b.dataset.zone === currentZone));
+      document.querySelectorAll("#cat-filter-bar .filter-pill").forEach(b => b.classList.toggle("active", b.dataset.cat === currentCat));
+      renderFood();
+      switchTab("food");
+    }
+    window.jumpToFood = jumpToFood;
+
+    document.querySelectorAll("#zone-filter-bar .filter-pill").forEach(b => {
+      b.addEventListener("click", () => {
+        currentZone = b.dataset.zone;
+        document.querySelectorAll("#zone-filter-bar .filter-pill").forEach(x => x.classList.toggle("active", x.dataset.zone === currentZone));
+        renderFood();
+      });
+    });
+    document.querySelectorAll("#cat-filter-bar .filter-pill").forEach(b => {
+      b.addEventListener("click", () => {
+        currentCat = b.dataset.cat;
+        document.querySelectorAll("#cat-filter-bar .filter-pill").forEach(x => x.classList.toggle("active", x.dataset.cat === currentCat));
+        renderFood();
+      });
+    });
+
+    function renderFood() {
+      const grid = document.getElementById("food-grid");
+      const items = FOOD_SPOTS.filter(f => (currentZone === "all" || f.zone === currentZone) && (currentCat === "all" || f.cat === currentCat));
+      document.getElementById("food-count").textContent = `顯示 ${items.length} 間餐廳`;
+      grid.innerHTML = items.map(f => {
+        const eaten = !!state.foodStamps[f.id];
+        return `
+          <div class="food-card ${f.highlight ? "star" : eaten ? "eaten" : ""}">
+            <div class="stack" style="gap:6px;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; align-items:center;">
+                <div class="chips" style="margin:0;"><span class="chip teal">${f.catLabel}</span><span class="chip">${f.zoneLabel}</span></div>
+                <span style="font-size:12px; font-weight:700; color:var(--teal);">${f.dist}</span>
+              </div>
+              <h3>${f.name}</h3>
+              <div class="sub" style="color:var(--ink);">
+                <div>🕒 營業：${f.hours}</div>
+                <div style="${f.closed.includes("⚠️") ? "color:var(--amber); font-weight:700;" : ""}">🗓️ 公休：${f.closed}</div>
+              </div>
+              <div class="box" style="font-size:12px; padding:8px 10px;">${f.tip}</div>
+            </div>
+            <div style="display:flex; justify-content:space-between; gap:8px;" class="no-print">
+              <a class="btn link-btn" href="${f.mapUrl}" target="_blank" rel="noopener noreferrer">📍 Google Maps 導航</a>
+              <button class="btn fstamp-btn" data-fstamp="${f.id}" style="${eaten ? "border-color:var(--rose); color:var(--rose);" : ""}">${eaten ? "💮 已吃過！" : "○ 想吃／打卡"}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.querySelectorAll(".fstamp-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.fstamp;
+          state.foodStamps[id] = !state.foodStamps[id];
+          saveState();
+          renderFood();
+        });
+      });
+    }
+
+    // Checklist
+    function renderChecklist() {
+      const container = document.getElementById("checklist-groups");
+      container.innerHTML = "";
+      let total = 0, done = 0;
+      CHECKLIST_GROUPS.forEach(g => {
+        total += g.items.length;
+        g.items.forEach(it => { if (state.checks[it.id]) done++; });
+        const box = document.createElement("div");
+        box.className = "card";
+        box.innerHTML = `<h3 style="border-bottom:1px solid var(--border); padding-bottom:6px; margin-bottom:8px;">${g.title}</h3>` +
+          g.items.map(it => {
+            const c = !!state.checks[it.id];
+            return `<label class="chk-row ${c ? "checked" : ""}"><input type="checkbox" data-chk="${it.id}" ${c ? "checked" : ""}/><span>${it.text}</span></label>`;
+          }).join("");
+        container.appendChild(box);
+      });
+      document.getElementById("checklist-stat").textContent = `${done} / ${total}`;
+      document.getElementById("checklist-bar").style.width = total ? `${Math.round((done / total) * 100)}%` : "0%";
+      document.querySelectorAll("[data-chk]").forEach(el => {
+        el.addEventListener("change", () => { state.checks[el.dataset.chk] = el.checked; saveState(); renderChecklist(); });
+      });
+    }
+    document.getElementById("reset-checklist").addEventListener("click", () => { state.checks = {}; saveState(); renderChecklist(); });
+
+    // Wishlist
+    function renderWishlist() {
+      const grid = document.getElementById("wish-grid");
+      grid.innerHTML = "";
+      let count = 0;
+      WISHLIST_ITEMS.forEach((label, idx) => {
+        const key = `w_${idx}`;
+        const active = !!state.wishes[key];
+        if (active) count++;
+        const btn = document.createElement("button");
+        btn.className = `wish-btn ${active ? "stamped" : ""}`;
+        btn.innerHTML = `<span>${label}</span><span>${active ? "💮" : "○"}</span>`;
+        btn.addEventListener("click", () => { state.wishes[key] = !state.wishes[key]; saveState(); renderWishlist(); });
+        grid.appendChild(btn);
+      });
+      document.getElementById("wish-count").textContent = `已蓋章 ${count} / ${WISHLIST_ITEMS.length}`;
+    }
+
+    // Expenses
+    const fxInput = document.getElementById("fx-rate");
+    fxInput.value = state.fx || 19.5;
+    fxInput.addEventListener("input", () => {
+      const v = parseFloat(fxInput.value);
+      if (v > 0) { state.fx = v; saveState(); renderExpenses(); }
+    });
+    function renderExpenses() {
+      const list = document.getElementById("expense-list");
+      list.innerHTML = "";
+      let totalJpy = 0;
+      state.expenses.forEach((e, idx) => {
+        totalJpy += Number(e.amount);
+        const row = document.createElement("div");
+        row.className = "exp-row";
+        const left = document.createElement("div");
+        left.style.cssText = "display:flex; gap:6px; align-items:center; min-width:0;";
+        const catSpan = document.createElement("span");
+        catSpan.className = "chip";
+        catSpan.textContent = e.cat;
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = e.name;
+        left.append(catSpan, nameSpan);
+
+        const right = document.createElement("div");
+        right.style.cssText = "display:flex; gap:8px; align-items:center; font-family:ui-monospace, monospace;";
+        const amtSpan = document.createElement("span");
+        amtSpan.textContent = `¥${Number(e.amount).toLocaleString()}`;
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "✕";
+        delBtn.style.cssText = "border:none; background:none; color:var(--muted); cursor:pointer;";
+        delBtn.addEventListener("click", () => { state.expenses.splice(idx, 1); saveState(); renderExpenses(); });
+        right.append(amtSpan, delBtn);
+        row.append(left, right);
+        list.appendChild(row);
+      });
+      const fx = state.fx || 19.5;
+      const totalHkd = Math.round(totalJpy / fx);
+      document.getElementById("exp-total-jpy").textContent = `¥ ${totalJpy.toLocaleString()}`;
+      document.getElementById("exp-total-hkd").textContent = `HK$ ${totalHkd.toLocaleString()}`;
+      document.getElementById("exp-per-hkd").textContent = `HK$ ${Math.round(totalHkd / 2).toLocaleString()}`;
+    }
+    document.getElementById("expense-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("exp-name").value.trim();
+      const cat = document.getElementById("exp-cat").value;
+      const amt = parseInt(document.getElementById("exp-amt").value, 10);
+      if (!name || !(amt > 0)) return;
+      state.expenses.unshift({ name, cat, amount: amt });
+      document.getElementById("exp-name").value = "";
+      document.getElementById("exp-amt").value = "";
+      saveState();
+      renderExpenses();
+    });
+    document.getElementById("copy-exp").addEventListener("click", () => {
+      const fx = state.fx || 19.5;
+      let total = 0;
+      const lines = state.expenses.map(e => { total += Number(e.amount); return `• [${e.cat}] ${e.name}: ¥${Number(e.amount).toLocaleString()}`; });
+      const hkd = Math.round(total / fx);
+      const msg = `北海道旅費紀錄 (共2人)\n總計: ¥${total.toLocaleString()} (約 HK$${hkd.toLocaleString()}，每人約 HK$${Math.round(hkd / 2).toLocaleString()})\n` + lines.join("\n");
+      navigator.clipboard?.writeText(msg).then(() => alert("已複製旅費明細，可直接貼給旅伴！")).catch(() => alert(msg));
+    });
+
+    const notesEl = document.getElementById("journal-notes");
+    const noteSavedEl = document.getElementById("note-saved");
+    notesEl.value = state.notes || "";
+    notesEl.addEventListener("input", () => { state.notes = notesEl.value; saveState(); noteSavedEl.textContent = "已儲存 ✓"; });
+
+    renderMapsGallery();
+    renderDays();
+    renderFood();
+    renderChecklist();
+    renderWishlist();
+    renderExpenses();
+  </script>
+</body>
+</html>

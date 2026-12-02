@@ -1,0 +1,538 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>2026 北海道冬日手賬地圖（Hotel WBF 札幌中央＋美食隨選庫）</name>
+    <description>含飯店周邊 30 秒必吃「佐々木芭菲」、壽喜燒、燒鳥、拉麵、烤肉、丼飯與每日景點標記。</description>
+    <Style id="style_hotel">
+      <IconStyle>
+        <color>ff5722ff</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/pink-stars.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style_sight">
+      <IconStyle>
+        <color>fff39621</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/blu-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style_parfait">
+      <IconStyle>
+        <color>ff800080</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/purple-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style_meat">
+      <IconStyle>
+        <color>ff3643f4</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/red-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style_noodle">
+      <IconStyle>
+        <color>ff0098ff</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/orange-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style_donburi">
+      <IconStyle>
+        <color>ff50af4c</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/grn-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Folder>
+      <name>★ 住宿據點｜Hotel WBF 札幌中央</name>
+      <Placemark>
+        <name>下榻飯店：Hotel WBF 札幌中央（12/15更名 the b 札幌大通）</name>
+        <styleUrl>#style_hotel</styleUrl>
+        <description>南2條西1丁目2-2；大通站35號出口步2分(拉行李走37號札幌シャンテ電梯)
+Google Maps 搜尋: ホテルWBF札幌中央 札幌市中央区南2条西1丁目2-2</description>
+        <Point>
+          <coordinates>141.356554,43.058531,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>大通站 37號出口（拉行李電梯）</name>
+        <styleUrl>#style_hotel</styleUrl>
+        <description>從札幌站搭地鐵至大通站，建議走此電梯出口上地面
+Google Maps 搜尋: 札幌シャンテ 大通駅</description>
+        <Point>
+          <coordinates>141.3556,43.0598,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>📍 景點動線｜D1–D5 主要景點</name>
+      <Placemark>
+        <name>新千歲機場 (CTS)</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>12/3 15:00抵達；12/7 16:00返港（國內線3F有拉麵道場・十勝豚丼・函太郎）
+Google Maps 搜尋: New Chitose Airport Hokkaido</description>
+        <Point>
+          <coordinates>141.6904,42.7748,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>JR 札幌站</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>轉乘樞紐，直結ステラプレイス／大丸百貨
+Google Maps 搜尋: JR Sapporo Station</description>
+        <Point>
+          <coordinates>141.3505,43.0678,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>大通公園 2丁目（慕尼黑聖誕市集／白色燈樹節）</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>飯店步4分；聖誕市集11:00-21:00(L.O.20:45)、點燈16:30-22:00
+Google Maps 搜尋: 大通公園 西2丁目 札幌</description>
+        <Point>
+          <coordinates>141.3481,43.06,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>札幌電視塔</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>飯店往北步3分
+Google Maps 搜尋: さっぽろテレビ塔</description>
+        <Point>
+          <coordinates>141.3564,43.0611,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>狸小路商店街 (1丁目入口)</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>飯店過馬路即達
+Google Maps 搜尋: 狸小路1丁目 札幌</description>
+        <Point>
+          <coordinates>141.3563,43.0574,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>旭山動物園</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>12/4已訂一日遊 07:50–18:00
+Google Maps 搜尋: 旭川市旭山動物園</description>
+        <Point>
+          <coordinates>142.4798,43.7681,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>美瑛 白金青池</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>12/4一日遊景點（17:00起點燈）
+Google Maps 搜尋: 白金青い池 美瑛</description>
+        <Point>
+          <coordinates>142.614,43.4936,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>白鬚瀑布</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>12/4一日遊景點
+Google Maps 搜尋: 白ひげの滝 美瑛</description>
+        <Point>
+          <coordinates>142.63919,43.47458,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>JR 小樽站</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>12/5小樽一日遊起點
+Google Maps 搜尋: 小樽駅</description>
+        <Point>
+          <coordinates>140.99354,43.19759,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>小樽運河（淺草橋）</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>小樽運河地標
+Google Maps 搜尋: 小樽運河 浅草橋</description>
+        <Point>
+          <coordinates>141.001838,43.199446,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>北一硝子三號館</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>堺町通玻璃與煤油燈Hall
+Google Maps 搜尋: 北一硝子三号館 小樽</description>
+        <Point>
+          <coordinates>141.007154,43.192216,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>小樽天狗山纜車 山麓站</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>12月正常運行，16:00賞日落藍調夜景
+Google Maps 搜尋: 小樽天狗山ロープウェイ</description>
+        <Point>
+          <coordinates>140.9753,43.1777,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>札幌羊之丘展望台</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>12/6上午玩雪首選（免費借雪胎雪橇）
+Google Maps 搜尋: さっぽろ羊ヶ丘展望台</description>
+        <Point>
+          <coordinates>141.394819,42.998749,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>札幌啤酒博物館</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>11:00-18:00（週一公休，排12/6週日）
+Google Maps 搜尋: サッポロビール博物館</description>
+        <Point>
+          <coordinates>141.3689,43.0717,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>北海道神宮</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>圓山公園站步行，雪中參拜
+Google Maps 搜尋: 北海道神宮 札幌</description>
+        <Point>
+          <coordinates>141.3077,43.0543,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>白色戀人公園</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>50週年冬季點燈 16:00-19:00 戶外免費
+Google Maps 搜尋: 白い恋人パーク</description>
+        <Point>
+          <coordinates>141.271613,43.088695,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>北海道廳舊本廳舍（紅磚廳舍）</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>2025/7重新開館，08:45-21:00
+Google Maps 搜尋: 北海道庁旧本庁舎</description>
+        <Point>
+          <coordinates>141.347961,43.063941,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>札幌市時計台</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>百年木造地標
+Google Maps 搜尋: 札幌市時計台</description>
+        <Point>
+          <coordinates>141.353579,43.062532,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>藻岩山纜車 山麓站</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>11:00-22:00（上行末班21:30）
+Google Maps 搜尋: もいわ山ロープウェイ 山麓駅</description>
+        <Point>
+          <coordinates>141.3331,43.0317,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>JR塔展望室 T38</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>10:00-22:00 室內夜景備案
+Google Maps 搜尋: JRタワー展望室T38</description>
+        <Point>
+          <coordinates>141.352569,43.068186,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>三井 Outlet Park 札幌北廣島</name>
+        <styleUrl>#style_sight</styleUrl>
+        <description>12/7選配購物
+Google Maps 搜尋: 三井アウトレットパーク 札幌北広島</description>
+        <Point>
+          <coordinates>141.47139,42.97083,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>🍨 芭菲・甜點名店（含特別想吃的佐々木！）</name>
+      <Placemark>
+        <name>★ パフェ、珈琲、酒、佐々木 (Sasaki)</name>
+        <styleUrl>#style_parfait</styleUrl>
+        <description>【飯店同街步30秒！】南2西1丁目8-2 B1F；日–四18:00-24:00／五六18:00-25:00(週二休，12/3-7天天開！) 推薦芭菲+酒飲套餐，常需排隊
+Google Maps 搜尋: パフェ、珈琲、酒、佐々木 札幌</description>
+        <Point>
+          <coordinates>141.356828,43.058226,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>パフェ、珈琲、酒、佐藤 (Sato 本店)</name>
+        <styleUrl>#style_parfait</styleUrl>
+        <description>【飯店步2分】南1西2丁目；13:00-24:00(五六至01:00)，下午也可吃
+Google Maps 搜尋: パフェ、珈琲、酒、佐藤 本店 札幌</description>
+        <Point>
+          <coordinates>141.355322,43.059166,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Parfaiteria PaL</name>
+        <styleUrl>#style_parfait</styleUrl>
+        <description>【飯店步5分】南4西2丁目6F；18:00-24:00(五六至02:00)
+Google Maps 搜尋: パフェテリア パル 札幌</description>
+        <Point>
+          <coordinates>141.35748,43.05489,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>LeTAO 小樽洋菓子舖 本店</name>
+        <styleUrl>#style_parfait</styleUrl>
+        <description>【小樽】09:00-18:00 (2F Cafe L.O.17:30)
+Google Maps 搜尋: 小樽洋菓子舗ルタオ本店</description>
+        <Point>
+          <coordinates>141.0074,43.1912,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>六花亭 小樽運河店／北菓樓 本館</name>
+        <styleUrl>#style_parfait</styleUrl>
+        <description>【小樽】夢不思議泡芙、蘭姆葡萄餅乾
+Google Maps 搜尋: 六花亭 小樽運河店</description>
+        <Point>
+          <coordinates>141.007416,43.191724,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>🍲 壽喜燒 ＆ 🍢 燒鳥名店</name>
+      <Placemark>
+        <name>【壽喜燒】牛しゃぶしゃぶ・すき焼専門店 禅 (ZEN)</name>
+        <styleUrl>#style_meat</styleUrl>
+        <description>【就在飯店隔壁步30秒！】南2西1丁目 山口中央ビルB1F；17:00-23:00(L.O.22:30)，道產A4/A5和牛壽喜燒
+Google Maps 搜尋: 牛しゃぶしゃぶ すき焼専門店 禅 札幌</description>
+        <Point>
+          <coordinates>141.356412,43.058176,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【壽喜燒】すき焼 三光舎 (Sankousha)</name>
+        <styleUrl>#style_meat</styleUrl>
+        <description>【飯店步4分】南4西2丁目2F；大正6年秘傳味噌壽喜燒，11:30-14:30/17:00-22:30（週日公休，避開12/6）
+Google Maps 搜尋: すき焼 三光舎 札幌</description>
+        <Point>
+          <coordinates>141.355651,43.055646,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【燒鳥】串鳥 中央本店</name>
+        <styleUrl>#style_meat</styleUrl>
+        <description>【飯店步3分】南4西2丁目1F；16:30-23:30(六日15:30開) 無休，高CP值炭火燒鳥＋免費雞湯
+Google Maps 搜尋: 串鳥 中央本店 札幌</description>
+        <Point>
+          <coordinates>141.355899,43.05633,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【燒鳥】鳥あたま すすきの店</name>
+        <styleUrl>#style_meat</styleUrl>
+        <description>【薄野步7分】南4西5丁目2F；一-六17:00-01:00／日16:00-23:00，大串炭火燒鳥
+Google Maps 搜尋: 鳥あたま すすきの店</description>
+        <Point>
+          <coordinates>141.351251,43.055615,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【燒鳥】とりの介 時計台通り店</name>
+        <styleUrl>#style_meat</styleUrl>
+        <description>【大通/札幌站間】北2西2丁目B1F；平日11:00-01:00/六16:00-01:00（週日公休）
+Google Maps 搜尋: とりの介 時計台通り店</description>
+        <Point>
+          <coordinates>141.352957,43.064198,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>🥩 烤肉（和牛燒肉＆成吉思汗）＆ 🍜 拉麵・湯咖哩</name>
+      <Placemark>
+        <name>【和牛燒肉】焼肉 グルマンズいとう</name>
+        <styleUrl>#style_noodle</styleUrl>
+        <description>【薄野步4分】南3西3丁目1F；17:00-03:00(日-24:00) ※每週三及第1・3週四休(12/3休，12/4-6可訂位)
+Google Maps 搜尋: 焼肉 グルマンズいとう 札幌</description>
+        <Point>
+          <coordinates>141.353565,43.056286,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【和牛燒肉】焼肉徳寿 K-place店</name>
+        <styleUrl>#style_noodle</styleUrl>
+        <description>【札幌站前】北4西2丁目10F；11:30-15:00/17:00-23:00(日-22:30)，白老和牛景觀燒肉
+Google Maps 搜尋: 焼肉徳寿 K-place 札幌</description>
+        <Point>
+          <coordinates>141.3522,43.0645,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【成吉思汗】成吉思汗 達摩 本店</name>
+        <styleUrl>#style_noodle</styleUrl>
+        <description>【薄野步7分】17:00-03:00無休（周邊有4.4/5.5店）
+Google Maps 搜尋: 成吉思汗 だるま 本店 札幌</description>
+        <Point>
+          <coordinates>141.352422,43.053776,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【涮羊肉】北海しゃぶしゃぶ すすきの本店</name>
+        <styleUrl>#style_noodle</styleUrl>
+        <description>【薄野步6分】南4西4丁目7F；16:00-23:00無休
+Google Maps 搜尋: 北海しゃぶしゃぶ すすきの本店</description>
+        <Point>
+          <coordinates>141.3533,43.05435,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【鹽烤內臟】炭や 札幌駅西口店</name>
+        <styleUrl>#style_noodle</styleUrl>
+        <description>【札幌站西口】旭川鹽味烤豬內臟名店，一-五17:00-23:30/六日16:00開
+Google Maps 搜尋: 炭や 札幌駅西口店</description>
+        <Point>
+          <coordinates>141.34615,43.06771,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【拉麵】すみれ 札幌すすきの店</name>
+        <styleUrl>#style_noodle</styleUrl>
+        <description>【薄野步4分】南3西3丁目2F；11:00-24:00 濃厚札幌味噌老店
+Google Maps 搜尋: すみれ 札幌すすきの店</description>
+        <Point>
+          <coordinates>141.353499,43.056247,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【拉麵】札幌味噌ラーメン けやき すすきの本店</name>
+        <styleUrl>#style_noodle</styleUrl>
+        <description>【薄野步8分】南6西3丁目；10:30-03:00(日-02:00)
+Google Maps 搜尋: けやき すすきの本店</description>
+        <Point>
+          <coordinates>141.354404,43.05389,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【拉麵】らーめん信玄 南6條店</name>
+        <styleUrl>#style_noodle</styleUrl>
+        <description>【薄野】11:30-01:00無休，味噌拉麵＋炒飯
+Google Maps 搜尋: らーめん信玄 南6条店 札幌</description>
+        <Point>
+          <coordinates>141.34675,43.05187,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【拉麵】えびそば一幻 總本店</name>
+        <styleUrl>#style_noodle</styleUrl>
+        <description>【薄野南】11:00-03:00，濃郁甜蝦拉麵（新千歲機場3F亦有店）
+Google Maps 搜尋: えびそば一幻 総本店 札幌</description>
+        <Point>
+          <coordinates>141.34442,43.04941,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【湯咖哩】GARAKU 札幌本店</name>
+        <styleUrl>#style_noodle</styleUrl>
+        <description>【飯店步3分】11:30-15:30/17:00-21:00(L.O.20:30)
+Google Maps 搜尋: スープカレーGARAKU 札幌本店 南3条東2丁目</description>
+        <Point>
+          <coordinates>141.358892,43.058377,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【湯咖哩】Suage+ 本店</name>
+        <styleUrl>#style_noodle</styleUrl>
+        <description>【飯店步5分】11:30-20:30/21:00
+Google Maps 搜尋: Suage+ 本店 札幌</description>
+        <Point>
+          <coordinates>141.353457,43.055811,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【湯咖哩】奥芝商店 駅前創成寺</name>
+        <styleUrl>#style_noodle</styleUrl>
+        <description>【札幌站南口】鮮蝦湯底湯咖哩
+Google Maps 搜尋: 奥芝商店 駅前創成寺 札幌</description>
+        <Point>
+          <coordinates>141.354303,43.066654,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>🥣 丼飯名店（海鮮丼・豚丼・炸半雞）</name>
+      <Placemark>
+        <name>【海鮮丼】二條市場 大磯 本店</name>
+        <styleUrl>#style_donburi</styleUrl>
+        <description>【飯店步2分】07:30-15:30，一二四五六另有17:00-21:00
+Google Maps 搜尋: 二条市場 大磯 札幌</description>
+        <Point>
+          <coordinates>141.3575,43.0577,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【海鮮丼】どんぶり茶屋 さっぽろ二條市場店</name>
+        <styleUrl>#style_donburi</styleUrl>
+        <description>【飯店步2分】冬季08:00-17:30無休
+Google Maps 搜尋: どんぶり茶屋 さっぽろ二条市場店</description>
+        <Point>
+          <coordinates>141.3565,43.0576,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【十勝豚丼】十勝豚丼いっぴん 札幌ステラプレイス店</name>
+        <styleUrl>#style_donburi</styleUrl>
+        <description>【札幌站6F】11:00-22:00(L.O.21:30)，炭火烤豚丼
+Google Maps 搜尋: 十勝豚丼いっぴん 札幌ステラプレイス店</description>
+        <Point>
+          <coordinates>141.3514,43.0679,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【小樽海鮮丼】三角市場・滝波食堂</name>
+        <styleUrl>#style_donburi</styleUrl>
+        <description>【小樽站旁】08:00-17:00無休
+Google Maps 搜尋: 北のどんぶり屋 滝波食堂 小樽</description>
+        <Point>
+          <coordinates>140.993842,43.198868,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【小樽海鮮丼】澤崎水産（出抜小路）</name>
+        <styleUrl>#style_donburi</styleUrl>
+        <description>【小樽運河旁】11:00-20:00（冬季週四休，12/5週六有開）
+Google Maps 搜尋: 澤崎水産 小樽</description>
+        <Point>
+          <coordinates>141.002746,43.197259,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>【小樽炸半雞】若鶏時代 なると 本店</name>
+        <styleUrl>#style_donburi</styleUrl>
+        <description>【小樽】11:00-21:00(L.O.20:30) 無休
+Google Maps 搜尋: 若鶏時代なると 本店 小樽</description>
+        <Point>
+          <coordinates>140.99502,43.20033,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>
